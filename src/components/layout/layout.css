@@ -1,0 +1,342 @@
+.layout {
+  min-height: 100vh;
+  position: relative;
+  background: #141414;
+}
+
+.sider {
+  position: fixed;
+  height: 100%;
+  z-index: 10;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.25);
+  background: #141414 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.logo-text {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.main-layout {
+  transition: margin-left 0.3s;
+  background: #141414 !important;
+}
+
+.main-layout.collapsed {
+  margin-left: 80px;
+  background: #141414 !important;
+}
+
+.main-layout.expanded {
+  margin-left: 200px;
+  background: #141414 !important;
+}
+
+.header {
+  background: #1f1f1f;
+  border-bottom: 1px solid #303030;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-container {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+  padding: 16px 0;
+  padding-top: 48px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.icon-button {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 20px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.icon-button:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.icon-button:hover::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.content {
+  margin: 24px;
+  background: #141414;
+  min-height: calc(100vh - 64px);
+}
+
+.content-container {
+  background: #1f1f1f;
+  border-radius: 8px;
+  padding: 24px;
+  min-height: calc(100vh - 100px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  border: 1px solid #303030;
+  position: relative;
+  color: rgba(255, 255, 255, 0.85);
+  border-color: #303030 !important;
+}
+
+.footer {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+  background: #141414;
+  padding: 24px;
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #303030, transparent);
+}
+
+.menu-divider {
+  border-top: 1px solid #303030;
+  background: #141414 !important;
+}
+
+.ant-menu-dark {
+  background: #141414 !important;
+}
+
+.ant-menu-item:hover {
+  background-color: #1f1f1f !important;
+}
+
+.ant-menu-item-selected {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  position: relative;
+}
+
+.ant-menu-item-selected::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: white;
+}
+
+/* 折叠按钮样式 */
+.ant-layout-sider-trigger {
+  background: #1f1f1f !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 折叠按钮悬停样式 */
+.ant-layout-sider-trigger:hover {
+  background: #2d2d2d !important;
+}
+
+/* 折叠按钮图标颜色 */
+.ant-layout-sider-trigger .anticon {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* 折叠按钮图标悬停颜色 */
+.ant-layout-sider-trigger:hover .anticon {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 搜索栏样式 */
+.ant-input-affix-wrapper {
+  background: #141414 !important; /* 更深的黑色背景 */
+  border-color: #303030 !important;
+}
+
+.ant-input-affix-wrapper:hover {
+  border-color: #434343 !important;
+}
+
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus {
+  border-color: #177ddc !important;
+  box-shadow: 0 0 0 2px rgba(23, 125, 220, 0.2) !important;
+}
+
+/* 搜索框内部样式 */
+.ant-input {
+  background: #141414 !重要; /* 更深的黑色背景 */
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 搜索框占位符颜色 */
+.ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* 搜索图标颜色 */
+.ant-input-prefix .anticon {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 搜索区域线条效果 */
+.search-container::after {
+  background: linear-gradient(to right, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent
+  ) !important;
+}
+
+/* 搜索按钮样式 */
+.ant-input-search .ant-input-search-button {
+  background: #2d2d2d !important;
+  border-color: #434343 !important;
+}
+
+/* 搜索按钮悬停样式 */
+.ant-input-search .ant-input-search-button:hover {
+  background: #434343 !important;
+  border-color: #535353 !important;
+}
+
+/* 搜索按钮图标颜色 */
+.ant-input-search .ant-input-search-button .anticon {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* 搜索按钮悬停时图标颜色 */
+.ant-input-search .ant-input-search-button:hover .anticon {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 搜索按钮激活状态 */
+.ant-input-search .ant-input-search-button:active {
+  background: #434343 !important;
+  border-color: #177ddc !important;
+}
+
+/* 搜索框样式 */
+.search-wrapper {
+  width: 300px;
+  margin-right: 24px;
+}
+
+.search-input {
+  background: #141414 !important;  /* 更深的背景色 */
+  border-color: #303030 !important;
+}
+
+.search-input:hover {
+  border-color: #434343 !important;
+}
+
+.search-input:focus {
+  border-color: #177ddc !important;
+  box-shadow: 0 0 0 2px rgba(23, 125, 220, 0.2);
+}
+
+/* 搜索选项样式 */
+.search-option {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+/* 减小图书封面尺寸 */
+.search-option-cover {
+  width: 32px;  /* 减小宽度 */
+  height: 45px; /* 减小高度但保持比例 */
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 12px;
+}
+
+/* 搜索选项信息样式 */
+.search-option-info {
+  flex: 1;
+}
+
+.search-option-title {
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.search-option-author {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+
+/* AutoComplete 下拉菜单样式 */
+.ant-select-dropdown {
+  background-color: #141414 !important; /* 更深的背景色 */
+  border: 1px solid #303030 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.ant-select-item {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+.ant-select-item-option-active,
+.ant-select-item-option-selected {
+  background: #1f1f1f !important; /* 更深的选中背景色 */
+}
+
+/* 修改空状态文字颜色 */
+.ant-empty {
+  color: rgba(255, 255, 255, 0.85) !important; /* 更改为更亮的白色 */
+}
+
+.ant-empty-description {
+  color: rgba(255, 255, 255, 0.85) !important; /* 确保描述文字也是白色 */
+}
+
+/* 修改空状态图标颜色 */
+.ant-empty .ant-empty-img-simple-path {
+  fill: rgba(255, 255, 255, 0.25) !important; /* 图标颜色调整为略深的白色 */
+}
+
+.ant-empty .ant-empty-img-simple-ellipse {
+  fill: rgba(255, 255, 255, 0.15) !important;
+}
+
+.ant-empty {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
