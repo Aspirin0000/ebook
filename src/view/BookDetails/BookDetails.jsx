@@ -1,23 +1,54 @@
-import React from 'react';
+import React, { useContext, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Row, Col, Card, Button, Tag, Rate, Divider, Typography } from 'antd';
+import { Row, Col, Card, Button, Tag, Rate, Divider, Typography, Alert } from 'antd';
 import { ShoppingCartOutlined } from '@ant-design/icons';
-import { books } from '../../components/books/books';
 import { Helmet } from 'react-helmet';
 import './BookDetails.css';
+import { BooksContext } from '../../context/BooksContext';
+import { UserContext } from '../../context/UserContext';
+import { addToCart } from '../../service/cart';
 
 const { Text } = Typography;
 
 const BookDetailsPage = () => {
   const { id } = useParams();
-  const book = books.find(b => b.id === parseInt(id));
+  const { books, loading, error } = useContext(BooksContext);
+  const { user } = useContext(UserContext);
+  const [addingToCart, setAddingToCart] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertType, setAlertType] = useState('info');
 
+  if (loading) return <div className="text-white text-center p-8">加载中...</div>;
+  if (error) return <div className="text-white text-center p-8">加载失败: {error}</div>;
+  
+  const book = books.find(b => b.id === parseInt(id));
   if (!book) {
     return <div className="text-white text-center p-8">图书不存在</div>;
   }
 
-  const handleAddToCart = () => {
-    // 处理添加到购物车
+  const handleAddToCart = async () => {
+    if (!user) {
+      setAlertMessage('请先登录');
+      setAlertType('warning');
+      return;
+    }
+
+    try {
+      setAddingToCart(true);
+      await addToCart({
+        userId: user.id,
+        bookId: book.id,
+        quantity: 1,
+        price: book.price
+      });
+      setAlertMessage('已添加到购物车');
+      setAlertType('success');
+    } catch (error) {
+      setAlertMessage('添加到购物车失败');
+      setAlertType('error');
+    } finally {
+      setAddingToCart(false);
+    }
   };
 
   return (
@@ -26,6 +57,16 @@ const BookDetailsPage = () => {
         <title>{book.title} - EBook电子书城</title>
       </Helmet>
       <div className="book-details-container">
+       {alertMessage && (
+         <Alert
+           message={alertMessage}
+           type={alertType}
+           showIcon
+           closable
+           style={{ marginBottom: 16 }}
+           onClose={() => setAlertMessage('')}
+         />
+       )}
         <Card className="book-detail-card">
           <Row gutter={24}>
             {/* 封面图片 */}
@@ -77,6 +118,8 @@ const BookDetailsPage = () => {
                     size="large"
                     className="cart-button"
                     onClick={handleAddToCart}
+                    loading={addingToCart}
+                    disabled={book.stock <= 0}
                   >
                     加入购物车
                   </Button>

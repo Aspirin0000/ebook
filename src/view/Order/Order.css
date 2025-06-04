@@ -1,0 +1,61 @@
+.cart-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: #141414;
+}
+
+.cart-title {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+/* 表格样式 */
+.cart-table .ant-table {
+  background: #1f1f1f;
+  border-radius: 8px;
+}
+
+.cart-table .ant-table-thead > tr > th {
+  background: #262626 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #303030;
+}
+
+.cart-table .ant-table-tbody > tr > td {
+  background: #1f1f1f !important;
+  border-bottom: 1px solid #303030;
+  color: #ffffff;
+}
+
+.cart-table .ant-table-tbody > tr:hover > td {
+  background: #262626 !important;
+}
+
+/* 底部结算区域 */
+.cart-footer {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #1f1f1f;
+  border-radius: 8px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2rem;
+}
+
+.total-amount {
+  color: #1890ff;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* 空购物车样式 */
+.empty-cart {
+  padding: 4rem;
+  background: #141414;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration-color: #ffffff;
+}

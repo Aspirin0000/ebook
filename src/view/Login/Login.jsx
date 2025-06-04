@@ -1,22 +1,41 @@
-import React from 'react';
-import { Form, Input, Button, message } from 'antd';
+import React, { useState, useContext } from 'react';
+import { Form, Input, Button, Alert } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { UserContext } from '../../context/UserContext';
 import './login.css';
 import { Helmet } from 'react-helmet';
+import { loginUser } from '../../service/user';
 
 const Login = () => {
   const navigate = useNavigate();
+  const { setUser } = useContext(UserContext);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const onFinish = (values) => {
-    if (values.username === 'admin' && values.password === '123456') {
-      // 存储登录状态
-      localStorage.setItem('isLogin', 'true');
-      localStorage.setItem('user', JSON.stringify({ username: values.username }));
-      message.success('登录成功！');
-      navigate('/');
-    } else {
-      message.error('用户名或密码错误！');
+  const onFinish = async (values) => {
+    try {
+      const response = await loginUser(values.username, values.password);
+      
+      if (response.success) {
+        // 存储登录状态
+        setUser({
+          username: values.username,
+          ...response.userData
+        });
+        setErrorMessage('');
+        navigate('/');
+      } else {
+        if (response.errorType === 'username') {
+          setErrorMessage('用户名不存在，请检查后重试');
+        } else if (response.errorType === 'password') {
+          setErrorMessage('密码错误，请重新输入');
+        } else {
+          setErrorMessage('用户名或密码错误！');
+        }
+      }
+    } catch (error) {
+      console.error('登录失败:', error);
+      setErrorMessage('登录失败，请稍后重试');
     }
   };
 
@@ -29,6 +48,14 @@ const Login = () => {
       <div className="login-box">
         
         <h2>EBook 电子书城</h2>
+        {errorMessage && (
+          <Alert
+            message={errorMessage}
+            type="error"
+            showIcon
+            style={{ marginBottom: 24 }}
+          />
+        )}
         <Form
           name="login"
           onFinish={onFinish}

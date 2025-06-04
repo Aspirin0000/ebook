@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Layout, Menu, Input, Empty, AutoComplete } from 'antd';
+import React, { useState, useContext } from 'react';
+import { Layout, Menu, Input, Empty, AutoComplete, Spin } from 'antd';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { books } from '../books/books';
+import { BooksContext } from '../../context/BooksContext';
 import {
   UserOutlined,
   ShoppingOutlined,
@@ -14,10 +14,14 @@ import './layout.css';
 const { Header, Sider, Content, Footer } = Layout;
 
 export default function MyLayout({ children }) {
+  const { books, loading, error } = useContext(BooksContext);
   const location = useLocation();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = React.useState(false);
   const [options, setOptions] = useState([]);
+
+  if (loading) return <Spin size="large" className="full-page-spin" />;
+  if (error) return <div className="text-white text-center p-8">加载失败: {error}</div>;
 
   // 如果是登录页面，不显示布局
   if (location.pathname === '/login') {
@@ -31,7 +35,7 @@ export default function MyLayout({ children }) {
       return;
     }
 
-    const searchResults = books.filter(book => 
+    const searchResults = books?.filter(book =>
       book.title.toLowerCase().includes(value.toLowerCase()) ||
       book.author.toLowerCase().includes(value.toLowerCase()) ||
       book.category.toLowerCase().includes(value.toLowerCase())
@@ -89,6 +93,9 @@ export default function MyLayout({ children }) {
           </Menu.Item>
           <Menu.Item key="/cart" icon={<ShoppingOutlined />}>
             <Link to="/cart">购物车</Link>
+          </Menu.Item>
+          <Menu.Item key="/orders" icon={<ShoppingOutlined />}>
+            <Link to="/orders">我的订单</Link>
           </Menu.Item>
           <Menu.Item key="/profile" icon={<UserOutlined />}>
             <Link to="/profile">个人信息</Link>
