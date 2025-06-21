@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { LockOutlined, UserOutlined , UpCircleFilled} from '@ant-design/icons';
 import { Button, Checkbox, Form, Input, Flex, message } from 'antd';
-import { handleLogin } from '../service/handleLogin';
+import { login } from '../service/login';
+import { getIsAdmin } from '../service/user';
 import { useNavigate } from "react-router-dom";
 import { Typography , Divider} from 'antd';
 const { Title } = Typography;
@@ -12,15 +13,27 @@ const LoginPage = () => {
   const [messageApi, contextHolder] = message.useMessage();
   const onFinish = async (values) => {
     console.log('Received values of form: ', values);
-    let res = await handleLogin(values.username, values.password);
+    let res = await login(values.username, values.password);
     console.log(res.ok);
-    if(res.ok==false)
+    if(res.ok==true)
     {
-      await messageApi.success('Login success!',0.5);
+      // 存储用户凭证
+      localStorage.setItem('username', values.username);
+      localStorage.setItem('token', res.token); // 存储token
+      
+      // 获取管理员状态
+      try {
+        const adminRes = await getIsAdmin();
+        localStorage.setItem('isAdmin', adminRes.isAdmin);
+      } catch (error) {
+        console.error('获取管理员状态失败:', error);
+        localStorage.setItem('isAdmin', false);
+      }
+      
+      messageApi.success('Login success!');
       navigate("/");
     }
-    else messageApi.error('Wrong username or password');
-    
+    else messageApi.error(res.message);
   };
   return (
     <div style={{
@@ -87,7 +100,7 @@ const LoginPage = () => {
           Log in
         </Button>
         <div style={{ marginTop: '16px', textAlign: 'center' }}>
-          <a href="">Register now!</a>
+          <a href="/register">Register now!</a>
         </div>
       </Form.Item>
     </Form>
