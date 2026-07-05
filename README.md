@@ -132,7 +132,7 @@ See [docs/api-contract.md](docs/api-contract.md) and [backend/README.md](backend
 - Vite replaces Create React App to reduce dependency surface and speed up local builds.
 - Backend configuration is environment-based; historical local database credentials were removed.
 - The SQL schema is aligned to the current JPA entity names instead of preserving stale branch-only DDL.
-- CI runs frontend dependency audit/build and backend compilation on every push to `Front`.
+- CI runs frontend dependency audit/build and backend compilation on every push to `main`.
 - Password handling remains intentionally simple for a course-scale demo. Treat the seed account as local-only and replace it before any shared deployment.
 
 ## Validation

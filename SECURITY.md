@@ -2,7 +2,7 @@
 
 ## Supported Version
 
-The public repository tracks the latest `Front` branch.
+The public repository tracks the latest `main` branch.
 
 ## Reporting a Vulnerability
 

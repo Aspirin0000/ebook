@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [Front]
+    branches: [main]
   pull_request:
-    branches: [Front]
+    branches: [main]
 
 permissions:
   contents: read
