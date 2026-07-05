@@ -92,6 +92,17 @@ CREATE TABLE order_item (
     FOREIGN KEY (book_id) REFERENCES book (id)
 );
 
+-- Query-path indexes distilled from the architecture optimization track.
+-- They target catalog search, per-user carts, order timelines, and ranking joins.
+CREATE UNIQUE INDEX uk_book_isbn ON book (isbn);
+CREATE INDEX idx_book_title ON book (title);
+CREATE INDEX idx_book_author_price ON book (author, price);
+CREATE INDEX idx_cart_user_book ON cart (user_id, book_id);
+CREATE INDEX idx_order_user_time ON `order` (user_id, create_time);
+CREATE INDEX idx_order_time_status ON `order` (create_time, status);
+CREATE INDEX idx_order_item_order_book ON order_item (order_id, book_id);
+CREATE INDEX idx_order_item_book_order ON order_item (book_id, order_id);
+
 INSERT INTO `user` (name, email, avatar, phone, address, level, is_ban)
 VALUES ('admin', 'admin@example.com', '/defaultAvatar.jpg', '12345678902', 'Shanghai Jiao Tong University', 1, FALSE);
 

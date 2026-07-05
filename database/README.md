@@ -6,6 +6,10 @@ This folder contains a MariaDB-compatible development schema and seed dataset fo
 mysql -u root -p < database/schema.sql
 ```
 
+The schema includes query-path indexes for catalog search, cart lookup, order
+history filters, and ranking joins. See [performance-and-data-strategy.md](../docs/performance-and-data-strategy.md)
+for the reasoning behind those choices.
+
 The seed creates a development administrator:
 
 | Field | Value |

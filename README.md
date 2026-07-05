@@ -6,7 +6,7 @@
 ![MariaDB](https://img.shields.io/badge/MariaDB-ready-003545?style=flat-square&logo=mariadb&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-A full-stack bookstore system that packages a course-scale e-commerce idea into a runnable product surface: customer shopping flows, admin operations, session-based backend APIs, and a MariaDB schema that can be started locally from a clean clone.
+A full-stack bookstore system that packages a course-scale e-commerce idea into a runnable product surface: customer shopping flows, admin operations, session-based backend APIs, a MariaDB schema, and a documented path from basic CRUD to architecture-focused optimization.
 
 This repository was consolidated from the original frontend, backend, and SQL branches into one public monorepo so the project reads as a complete engineering artifact instead of scattered coursework snapshots.
 
@@ -19,6 +19,7 @@ Most bookstore demos stop at a static catalog. This project covers the operation
 - The frontend is environment-driven, so it can target local, staging, or deployed APIs without source edits.
 - The backend exposes a Spring Boot REST API with session-aware route protection and JPA-backed domain models.
 - The database folder provides a MariaDB-compatible schema and seed dataset aligned with the backend entities.
+- The docs now preserve the broader architecture work behind the project without publishing private course material.
 
 ## Repository Layout
 
@@ -43,6 +44,25 @@ Most bookstore demos stop at a static catalog. This project covers the operation
 | Admin catalog | Create, edit, delete, paginate, search, and upload covers |
 | Admin users | User search, admin privilege checks, ban/unban workflow |
 | Analytics | Book sales ranking and user consumption ranking over date ranges |
+
+## Architecture Workbench
+
+The public `main` branch is intentionally the stable bookstore baseline. The
+project also carries a sanitized architecture roadmap distilled from the
+optimization work behind the same domain:
+
+| Track | Value |
+| --- | --- |
+| Transaction and messaging | Defines how checkout can evolve from synchronous writes to event-backed status updates. |
+| WebSocket and concurrency | Gives a path for user-scoped order notifications without exposing broker details to the browser. |
+| Redis caching | Identifies safe cache candidates and write-after-invalidate rules for catalog reads. |
+| Microservice extraction | Shows which seams are credible to split first, while keeping the monolith runnable. |
+| MySQL performance | Adds concrete schema indexes for catalog, cart, order history, and ranking queries. |
+| Polyglot data extensions | Frames MongoDB, Neo4j, vector search, time-series data, and Hadoop analytics as optional adapters. |
+
+Read [docs/architecture-evolution.md](docs/architecture-evolution.md) and
+[docs/performance-and-data-strategy.md](docs/performance-and-data-strategy.md)
+for the detailed, open-source-safe version.
 
 ## Architecture
 
@@ -132,7 +152,9 @@ See [docs/api-contract.md](docs/api-contract.md) and [backend/README.md](backend
 - Vite replaces Create React App to reduce dependency surface and speed up local builds.
 - Backend configuration is environment-based; historical local database credentials were removed.
 - The SQL schema is aligned to the current JPA entity names instead of preserving stale branch-only DDL.
+- The schema includes explicit query-path indexes derived from the architecture optimization track.
 - CI runs frontend dependency audit/build and backend compilation on every push to `main`.
+- Private course exports, submitted archives, local virtual environments, and database state are ignored by default.
 - Password handling remains intentionally simple for a course-scale demo. Treat the seed account as local-only and replace it before any shared deployment.
 
 ## Validation
@@ -158,6 +180,8 @@ cd backend
 - Add a Docker Compose profile for one-command MariaDB + backend + frontend startup.
 - Add a mock API mode for frontend-only demos.
 - Add integration tests around login, catalog CRUD, cart checkout, and admin rankings.
+- Add Redis caching behind the catalog service with fail-open behavior.
+- Add optional WebSocket order notifications after checkout transaction tests are in place.
 - Replace plaintext demo password storage with hashed credentials before production-style deployment.
 
 ## License
