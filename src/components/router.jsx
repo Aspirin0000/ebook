@@ -20,23 +20,15 @@ const PrivateRoute = ({ element }) => {
   const isAuthenticated = getLocalUsername() !== null;
   const location = useLocation();
   const isAdmin = localStorage.getItem('isAdmin') === 'true';
-  
-  console.log('Auth check:', {
-    path: location.pathname,
-    isAuthenticated,
-    isAdmin
-  });
-  
+
   if (!isAuthenticated) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
-  
-  // 检查管理员权限：路径包含'/admin'且用户不是管理员
+
   if (location.pathname.includes('/admin') && !isAdmin) {
-    console.log('Redirecting non-admin user from admin page');
     return <Navigate to="/" replace />;
   }
-  
+
   return element;
 };
 export default function AppRouter() {

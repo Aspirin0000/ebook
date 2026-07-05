@@ -10,6 +10,7 @@ import {
   LogoutOutlined
 } from '@ant-design/icons';
 import { Layout, Menu } from 'antd';
+import { logout } from '../service/user';
 
 const { Sider } = Layout;
 
@@ -59,15 +60,11 @@ const LayoutSider = () => {
   // 处理菜单点击事件
   const handleMenuClick = (e) => {
     if (e.key === 'logout') {
-      // 调用注销函数
-      import('../service/user').then(module => {
-        module.logout().then(() => {
-          // 清除用户状态并重定向到登录页
-          localStorage.removeItem('username');
-          localStorage.removeItem('token');
-          localStorage.removeItem('isAdmin');
-          navigate('/login');
-        });
+      logout().then(() => {
+        localStorage.removeItem('username');
+        localStorage.removeItem('token');
+        localStorage.removeItem('isAdmin');
+        navigate('/login');
       });
     } else {
       navigate(e.key);

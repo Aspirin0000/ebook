@@ -8,7 +8,7 @@ export async function register(name, password, phone, email) {
     try {
         result = await post(url, { name, password, phone, email });
     } catch (e) {
-        console.log(e);
+        console.error('注册失败:', e);
         result = {
             ok: false,
             message: "网络错误！",
@@ -24,7 +24,7 @@ export async function login(username, password) {
     try {
         result = await post(url, { username, password });
     } catch (e) {
-        console.log(e);
+        console.error('登录失败:', e);
         result = {
             ok: false,
             message: "网络错误！",
@@ -40,7 +40,7 @@ export async function logout() {
     try {
         result = await put(url);
     } catch (e) {
-        console.log(e);
+        console.error('注销失败:', e);
         result = {
             ok: false,
             message: "网络错误！",

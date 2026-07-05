@@ -8,8 +8,7 @@ const Register = () => {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
   const onFinish = async (values) => {
-    console.log('注册信息:', values);
-    let res = await register(values.username, values.password, "", values.email);
+    await register(values.username, values.password, "", values.email);
 
     messageApi.success('注册成功！');
     navigate("/");

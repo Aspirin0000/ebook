@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Table, Button, Input, Popconfirm, message, Card, Space, DatePicker, Form, Modal, Spin, Upload } from 'antd';
+import { Table, Button, Input, Popconfirm, message, Card, Space, Form, Modal, Spin } from 'antd';
 import { SearchOutlined, PlusOutlined, EditOutlined, DeleteOutlined, UploadOutlined } from '@ant-design/icons';
 import { getAllBooks, createBook, updateBook, deleteBook, updateCover } from '../../service/book';
-const { RangePicker } = DatePicker;
 
 const BookManagement = () => {
   const [books, setBooks] = useState([]);
@@ -14,7 +13,6 @@ const BookManagement = () => {
   const [messageApi, contextHolder] = message.useMessage();
   const [loading, setLoading] = useState(false);
   const [searchText, setSearchText] = useState('');
-  const [selectedDate, setSelectedDate] = useState(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [currentBook, setCurrentBook] = useState(null);
   const [coverFile, setCoverFile] = useState(null);
@@ -67,10 +65,6 @@ const BookManagement = () => {
   
   const handleSearch = (value) => {
     setSearchText(value);
-  };
-  
-  const handleDateChange = (dates) => {
-    setSelectedDate(dates);
   };
   
   const handleAddBook = () => {
@@ -167,8 +161,8 @@ const BookManagement = () => {
         }
       }
       setIsModalVisible(false);
-    } catch (error) {
-      console.log('验证失败:', error);
+    } catch {
+      messageApi.warning('请检查书籍表单输入');
     }
   };
 
@@ -244,7 +238,7 @@ const BookManagement = () => {
             placeholder="搜索书名或作者"
             prefix={<SearchOutlined />}
             style={{ width: 300 }}
-            onSearch={value => setSearchText(value)}
+            onSearch={handleSearch}
           />
 
           <Button 
@@ -272,7 +266,7 @@ const BookManagement = () => {
           dataSource={books} 
           rowKey="id"
           pagination={pagination}
-          onChange={(pagination, filters, sorter) => {
+          onChange={(pagination) => {
             fetchBooks(pagination.current, pagination.pageSize);
           }}
           locale={{

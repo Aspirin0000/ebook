@@ -17,12 +17,8 @@ const Profile = () => {
   const fetchProfile = async () => {
     try {
       const response = await getProfile();
-      console.log('用户数据响应:', response);
-      
-      // 检查返回数据格式
       const userData = response?.data || response;
-      console.log('实际用户数据:', userData);
-      
+
       setUserInfo(userData);
       
       // 如果有头像数据，更新头像状态

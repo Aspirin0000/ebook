@@ -6,9 +6,8 @@ export async function getTopBooks(startTime, endTime, topNumber){
 
     try {
         res = await getJson(url);
-        console.log(res);
     } catch (e) {
-        console.log(e);
+        console.error('获取图书排行失败:', e);
         res = null;
     }
 
@@ -21,9 +20,8 @@ export async function getTopUsers(startTime, endTime, topNumber){
 
     try {
         res = await getJson(url);
-        console.log(res);
     } catch (e) {
-        console.log(e);
+        console.error('获取用户排行失败:', e);
         res = null;
     }
 

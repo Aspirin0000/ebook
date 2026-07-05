@@ -21,11 +21,8 @@ const UserConsumptionRanking = () => {
     try {
       const startTime = dateRange[0].format('YYYY-MM-DD') + 'T00:00:00';
       const endTime = dateRange[1].format('YYYY-MM-DD') + 'T23:59:59';
-      
-      console.log("调用getTopUsers API参数:", { startTime, endTime, topNumber });
+
       const data = await getTopUsers(startTime, endTime, topNumber);
-      console.log("getTopUsers API返回数据:", data);
-      // 后端直接返回数据数组，没有success/data包装
       if (Array.isArray(data)) {
         setTopUsers(data);
       } else {

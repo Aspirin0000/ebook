@@ -96,7 +96,7 @@ export async function checkStatus(res) {
     }
 }
 
-export const BASEURL = 'http://localhost:8080';
+export const BASEURL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/$/, '');
 export const PREFIX = `${BASEURL}/api`;
 export const DUMMY_RESPONSE = {
     ok: false,

@@ -102,7 +102,7 @@ const BookList = () => {
           width={60} 
           height={80}
           style={{ objectFit: 'cover' }}
-          fallback="/default-book.png"
+          fallback="/default-book.svg"
         />
       ),
     },

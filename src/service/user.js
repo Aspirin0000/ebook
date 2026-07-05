@@ -10,7 +10,6 @@ export async function getProfile() {
 
     try {
         me = await getJson(url);
-        console.log(me);
     } catch(e) {
         console.error('获取个人资料失败:', e);
     }
@@ -98,7 +97,6 @@ export async function getAllUsers(keyword, page, size, startTime = null, endTime
   let users;
   
     try {
-        console.log('请求用户列表URL:', url);
         const response = await fetch(url, { credentials: 'include' });
         
         // 检查内容类型
@@ -115,7 +113,6 @@ export async function getAllUsers(keyword, page, size, startTime = null, endTime
         }
         
         users = await response.json();
-        console.log('用户列表响应:', users);
     } catch (e) {
         console.error('获取用户列表失败:', e.message);
         // 返回错误信息给调用方

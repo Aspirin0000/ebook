@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LockOutlined, UserOutlined , UpCircleFilled} from '@ant-design/icons';
-import { Button, Checkbox, Form, Input, Flex, message } from 'antd';
+import { Button, Form, Input, message } from 'antd';
 import { login } from '../service/login';
 import { getIsAdmin } from '../service/user';
 import { useNavigate } from "react-router-dom";
@@ -12,9 +12,7 @@ const LoginPage = () => {
   const navigate = useNavigate();
   const [messageApi, contextHolder] = message.useMessage();
   const onFinish = async (values) => {
-    console.log('Received values of form: ', values);
     let res = await login(values.username, values.password);
-    console.log(res.ok);
     if(res.ok==true)
     {
       // 存储用户凭证

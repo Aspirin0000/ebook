@@ -39,7 +39,6 @@ const Order = () => {
         
         // 调用API获取订单数据（使用默认参数）
         const response = await getOrders('', 0, 10, '', '');
-        console.log(response);
 
         // 转换API响应为前端所需格式
         const formattedOrders = response.orders.map(order => ({
@@ -170,8 +169,7 @@ const Order = () => {
   };
   
   const handleViewDetail = (order) => {
-    console.log('查看订单详情:', order);
-    // TODO: 跳转到订单详情页
+    messageApi.info(`订单 ${order.id} 的图书明细已展开显示`);
   };
   
   const handlePay = (orderId) => {
@@ -224,7 +222,6 @@ const Order = () => {
           searchParams.startTime, 
           searchParams.endTime
         );
-        console.log(response);
 
         // 转换API响应为前端所需格式
         const formattedOrders = response.orders.map(order => ({

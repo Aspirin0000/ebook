@@ -8,7 +8,7 @@ export async function getOrders(keyword, page, size, startTime, endTime) {
   try {
       orders = await getJson(url);
   } catch (e) {
-      console.log(e);
+      console.error('获取订单失败:', e);
       orders = null;
   }
 
@@ -23,7 +23,7 @@ export async function searchOrders(keyword, startTime, endTime) {
   try {
       orders = await getJson(url);
   } catch (e) {
-      console.log(e);
+      console.error('搜索订单失败:', e);
       orders = null;
   }
 
@@ -37,7 +37,7 @@ export async function getAllOrders(keyword, page, size, startTime, endTime) {
   try {
       orders = await getJson(url);
   } catch (e) {
-      console.log(e);
+      console.error('获取全部订单失败:', e);
       orders = null;
   }
 
@@ -47,7 +47,6 @@ export async function getAllOrders(keyword, page, size, startTime, endTime) {
 export async function submitOrderFromCart(data) {
   const url = `${PREFIX}/orders`;
   try {
-    const userId = localStorage.getItem('userId');
     return await post(url, data);
   } catch (e) {
     console.error('Error submitting order from cart:', e);
@@ -55,16 +54,14 @@ export async function submitOrderFromCart(data) {
   }
 }
 
-export async function submitOrderFromBook(data, bookId, handleOrderResult) {
+export async function submitOrderFromBook(data, bookId) {
   const url = `${PREFIX}/orders/${bookId}`;
   let res;
-  console.log(data);
 
   try {
-      const userId = localStorage.getItem('userId');
       res = await post(url, data);
   } catch (e) {
-      console.log(e);
+      console.error('从图书创建订单失败:', e);
       res = DUMMY_RESPONSE;
   }
 
