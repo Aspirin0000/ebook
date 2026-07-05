@@ -1,7 +1,7 @@
 # API Contract Notes
 
 The frontend is intentionally thin: UI state is local, and domain data comes
-from a REST backend under `${VITE_API_BASE_URL}/api`.
+from the Spring Boot backend under `${VITE_API_BASE_URL}/api`.
 
 ## Authentication
 
@@ -21,8 +21,7 @@ Expected response:
 ```json
 {
   "ok": true,
-  "token": "optional-session-token",
-  "message": "Login success"
+  "message": "1"
 }
 ```
 
@@ -121,7 +120,6 @@ Expected response:
       "id": 1,
       "userId": 100,
       "totalPrice": 12900,
-      "status": 1,
       "createAt": "2026-01-01T12:00:00",
       "address": "Shanghai",
       "phone": "13800000000",
@@ -137,16 +135,6 @@ Expected response:
   ]
 }
 ```
-
-Status mapping used by the UI:
-
-| Code | Label |
-| --- | --- |
-| `0` | Canceled |
-| `1` | Paid |
-| `2` | Shipped |
-| `3` | Completed |
-| Other | Pending payment |
 
 ## Ranking
 

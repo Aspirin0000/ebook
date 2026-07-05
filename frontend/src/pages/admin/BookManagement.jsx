@@ -124,7 +124,7 @@ const BookManagement = () => {
   const handleDeleteBook = async (id) => {
     try {
       const res = await deleteBook(id);
-      if (res && res.success) {
+      if (res && res.ok) {
         messageApi.success('书籍已删除');
         fetchBooks();
       } else {

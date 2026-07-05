@@ -1,135 +1,164 @@
-# E-Book Store Frontend
+# E-Book Store
 
 ![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Ant Design](https://img.shields.io/badge/Ant%20Design-5-1677FF?style=flat-square&logo=antdesign&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-ready-003545?style=flat-square&logo=mariadb&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-A role-aware bookstore frontend that turns a simple course project into a
-complete e-commerce control surface: customers can browse books, manage carts,
-place orders, and update profiles, while admins can operate catalog, order,
-user, and ranking workflows from one dashboard.
+A full-stack bookstore system that packages a course-scale e-commerce idea into a runnable product surface: customer shopping flows, admin operations, session-based backend APIs, and a MariaDB schema that can be started locally from a clean clone.
 
-The repository focuses on the frontend layer. It is intentionally backend
-agnostic beyond a documented REST contract, so it can be paired with a Java,
-Node.js, Go, or mock API service.
+This repository was consolidated from the original frontend, backend, and SQL branches into one public monorepo so the project reads as a complete engineering artifact instead of scattered coursework snapshots.
 
-## Why This Project Matters
+## Product Value
 
-Most bookstore demos stop at a static product list. This one models the
-operational surface of a real small e-commerce system:
+Most bookstore demos stop at a static catalog. This project covers the operational loop of a small online store:
 
-- Customer lifecycle: register, sign in, browse, search, cart, checkout, order history, profile update.
-- Admin operations: catalog CRUD, cover upload, user ban/unban, order inspection, sales ranking, consumption ranking.
-- Session-aware navigation: protected routes, admin-only menus, cookie-based API requests.
-- Data-driven screens: pagination, keyword filtering, date-range analytics, status tags, expandable order details.
-- Clean open-source setup: Vite build, environment-based API endpoint, default public assets, documented API contract.
+- Customers can register, sign in, browse books, search by keyword, manage cart items, check out, and review order history.
+- Admins can manage catalog records, upload covers, inspect orders, ban or unban users, and view sales or consumption rankings.
+- The frontend is environment-driven, so it can target local, staging, or deployed APIs without source edits.
+- The backend exposes a Spring Boot REST API with session-aware route protection and JPA-backed domain models.
+- The database folder provides a MariaDB-compatible schema and seed dataset aligned with the backend entities.
+
+## Repository Layout
+
+```text
+.
+├── frontend/      React + Vite + Ant Design storefront and admin console
+├── backend/       Spring Boot REST API, JPA models, services, controllers
+├── database/      MariaDB schema and local development seed data
+├── docs/          API contract and integration notes
+└── .github/       CI for frontend build and backend compilation
+```
 
 ## Feature Map
 
 | Area | Capability |
 | --- | --- |
-| Authentication | Login, registration, logout, local role state, protected routes |
-| Customer store | Book list, keyword search, detail modal, add-to-cart flow |
-| Cart and orders | Cart quantity updates, checkout payload assembly, order history, order status display |
-| Profile center | Profile form, password update, avatar upload |
-| Admin catalog | Book pagination, search, create/edit/delete, cover upload |
-| Admin users | User search, date filtering, ban/unban operations |
-| Admin orders | Order search, date filtering, status tags, expandable line items |
-| Analytics | Top books by sales and top users by consumption within date ranges |
+| Authentication | Register, login, logout, session-backed route protection |
+| Storefront | Book browsing, keyword search, detail modal, cover fallback |
+| Cart | Add-to-cart, quantity updates, deletion, checkout payload assembly |
+| Orders | User order history, admin order list, date-range and keyword filtering |
+| Profile | Profile editing, password update, avatar upload |
+| Admin catalog | Create, edit, delete, paginate, search, and upload covers |
+| Admin users | User search, admin privilege checks, ban/unban workflow |
+| Analytics | Book sales ranking and user consumption ranking over date ranges |
 
 ## Architecture
 
 ```text
-src/
-  components/
-    BookList.jsx        Book browsing table and detail modal
-    LayoutSider.jsx     Role-aware navigation shell
-    router.jsx          Route map and route guards
-  pages/
-    Cart.jsx            Customer cart and checkout workflow
-    Order.jsx           Customer order history
-    Profile.jsx         User profile, password, and avatar flows
-    Register.jsx        Registration form
-    home.jsx            Store landing page
-    login.jsx           Login form and role bootstrap
-    admin/              Admin operations and ranking pages
-  service/
-    common.js           Shared fetch helpers and API base URL
-    book.js             Book/catalog API wrapper
-    cart.js             Cart API wrapper
-    login.js            Auth API wrapper
-    order.js            Order API wrapper
-    rank.js             Ranking API wrapper
-    user.js             User/profile/admin API wrapper
+React/Vite UI
+  |
+  | cookie-capable JSON requests under /api
+  v
+Spring Boot REST API
+  |
+  | JPA repositories and service-layer workflows
+  v
+MariaDB schema
 ```
 
-The frontend talks to a REST API under:
-
-```text
-${VITE_API_BASE_URL}/api
-```
-
-By default, `VITE_API_BASE_URL` is `http://localhost:8080`.
-
-## Getting Started
-
-```bash
-git clone https://github.com/Aspirin0000/ebook.git
-cd ebook
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Open the dev server URL printed by Vite. If your backend is not running on
-`http://localhost:8080`, edit `.env`:
+The API base is controlled by `frontend/.env`:
 
 ```bash
 VITE_API_BASE_URL=http://localhost:8080
 ```
 
-Build for production:
+The backend reads database and CORS configuration from environment variables, so no private hostnames or passwords are committed.
+
+## Quick Start
+
+Clone the project:
 
 ```bash
-npm run build
+git clone https://github.com/Aspirin0000/ebook.git
+cd ebook
 ```
 
-Preview the production build:
+Initialize the local database:
 
 ```bash
-npm run preview
+mysql -u root -p < database/schema.sql
 ```
 
-## Backend Contract
+Start the backend:
 
-The UI expects cookie-capable API requests and JSON responses. The main endpoint
-groups are:
+```bash
+cd backend
+export DB_USERNAME=root
+export DB_PASSWORD=your_local_password
+./mvnw spring-boot:run
+```
 
-| Domain | Expected paths |
+Start the frontend in another terminal:
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Open the Vite URL printed in the terminal. The seed administrator is documented in [database/README.md](database/README.md).
+
+## Backend Configuration
+
+| Variable | Default |
+| --- | --- |
+| `SERVER_PORT` | `8080` |
+| `DB_URL` | `jdbc:mariadb://localhost:3306/online_bookstore?useSSL=false&serverTimezone=Asia/Shanghai` |
+| `DB_USERNAME` | `root` |
+| `DB_PASSWORD` | empty |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` |
+| `JPA_DDL_AUTO` | `update` |
+| `JPA_SHOW_SQL` | `true` |
+
+## API Overview
+
+| Domain | Representative endpoints |
 | --- | --- |
 | Auth | `POST /api/auth/login`, `PUT /api/auth/logout` |
-| User | `/api/user/profile`, `/api/user/avatar`, `/api/user/all`, `/api/user/isAdmin`, `/api/user/{id}/ban`, `/api/user/rank` |
-| Books | `/api/books/all`, `/api/books/{id}`, `/api/books/create`, `/api/books/edit/{id}`, `/api/books/{id}/cover`, `/api/books/delete/{id}`, `/api/books/rank` |
-| Cart | `/api/cart`, `/api/cart/{cartItemId}` |
-| Orders | `/api/orders`, `/api/orders/all`, `/api/orders/search`, `/api/orders/{bookId}` |
+| User | `POST /api/user/register`, `GET|PUT /api/user/profile`, `PUT /api/user/password`, `GET /api/user/all`, `PUT /api/user/{id}/ban` |
+| Books | `GET /api/books/all`, `GET /api/books/{id}`, `POST /api/books/create`, `PUT /api/books/edit/{id}`, `POST /api/books/{id}/cover`, `DELETE /api/books/delete/{id}` |
+| Cart | `GET|POST /api/cart`, `PUT|DELETE /api/cart/{id}` |
+| Orders | `GET|POST /api/orders`, `GET /api/orders/all`, `POST /api/orders/{bookId}`, `GET /api/orders/statistics` |
+| Rankings | `GET /api/books/rank`, `GET /api/user/rank` |
 
-See [docs/api-contract.md](docs/api-contract.md) for response-shape notes.
+See [docs/api-contract.md](docs/api-contract.md) and [backend/README.md](backend/README.md) for more implementation notes.
 
 ## Engineering Notes
 
-- API endpoint configuration is environment based; no private deployment URL is committed.
-- The repo uses Vite instead of Create React App to reduce dependency surface and speed up local builds.
-- `npm audit --audit-level=high` is expected to return `0 vulnerabilities`.
-- `public/default-book.svg` is used when a cover URL is missing or unavailable.
-- Admin access is UI-gated by `localStorage.isAdmin`; the backend must still enforce authorization.
+- The project now uses a single default branch with frontend, backend, and database assets together.
+- Vite replaces Create React App to reduce dependency surface and speed up local builds.
+- Backend configuration is environment-based; historical local database credentials were removed.
+- The SQL schema is aligned to the current JPA entity names instead of preserving stale branch-only DDL.
+- CI runs frontend dependency audit/build and backend compilation on every push to `Front`.
+- Password handling remains intentionally simple for a course-scale demo. Treat the seed account as local-only and replace it before any shared deployment.
+
+## Validation
+
+Frontend:
+
+```bash
+cd frontend
+npm ci
+npm audit --audit-level=high
+npm run build
+```
+
+Backend:
+
+```bash
+cd backend
+./mvnw -DskipTests package
+```
 
 ## Roadmap
 
-- Add a mock API mode for standalone demos.
-- Add Playwright smoke tests for login, catalog browsing, and admin table rendering.
-- Split admin/customer route bundles for smaller initial payloads.
-- Add typed API models or migrate service wrappers to TypeScript.
+- Add a Docker Compose profile for one-command MariaDB + backend + frontend startup.
+- Add a mock API mode for frontend-only demos.
+- Add integration tests around login, catalog CRUD, cart checkout, and admin rankings.
+- Replace plaintext demo password storage with hashed credentials before production-style deployment.
 
 ## License
 
