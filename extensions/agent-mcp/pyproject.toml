@@ -1,0 +1,10 @@
+[project]
+name = "ebookstore-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for the E-Book Store database"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp[cli]",
+  "pymysql",
+  "python-dotenv",
+]

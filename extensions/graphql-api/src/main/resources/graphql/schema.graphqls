@@ -1,0 +1,22 @@
+type Book {
+  id: ID!
+  title: String!
+  author: String!
+  description: String
+  price: Int!
+  isbn: String
+  amount: Int!
+  cover: String
+}
+
+type BookPage {
+  total: Long!
+  books: [Book!]!
+}
+
+type Query {
+  searchBooksByTitle(keyword: String!, pageIndex: Int = 0, pageSize: Int = 10): BookPage!
+  bookById(id: ID!): Book
+}
+
+scalar Long

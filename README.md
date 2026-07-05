@@ -29,6 +29,7 @@ Most bookstore demos stop at a static catalog. This project covers the operation
 ├── backend/       Spring Boot REST API, JPA models, services, controllers
 ├── database/      MariaDB schema and local development seed data
 ├── docs/          API contract and integration notes
+├── extensions/    Optional source excerpts for cache, events, GraphQL, MCP, and services
 └── .github/       CI for frontend build and backend compilation
 ```
 
@@ -63,6 +64,10 @@ optimization work behind the same domain:
 Read [docs/architecture-evolution.md](docs/architecture-evolution.md) and
 [docs/performance-and-data-strategy.md](docs/performance-and-data-strategy.md)
 for the detailed, open-source-safe version.
+
+Selected source excerpts from those experiments live in
+[extensions/](extensions/). They are published as optional reference
+implementations, not as dependencies of the default local startup path.
 
 ## Architecture
 
